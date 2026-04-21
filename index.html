@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yoga & The Brain</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+  font-family:Inter,sans-serif;
+  background:#f6f7fb;
+  color:#111;
+  line-height:1.8;
+}
+
+.container{
+  max-width:750px;
+  margin:80px auto;
+  padding:0 20px;
+}
+
+h1{
+  font-family:"Playfair Display";
+  text-align:center;
+  font-size:44px;
+  color:#185FA5;
+  margin-bottom:0.5rem;
+}
+
+.subtitle{
+  text-align:center;
+  color:#666;
+  font-size:15px;
+  margin-bottom:2.5rem;
+}
+
+h2{
+  font-family:"Playfair Display";
+  margin-top:60px;
+  text-align:center;
+  font-size:28px;
+  color:#185FA5;
+}
+
+p{
+  margin-bottom:1.2rem;
+}
+
+.card{
+  background:rgba(255,255,255,0.9);
+  border-radius:18px;
+  padding:24px;
+  margin:30px 0;
+  box-shadow:0 15px 40px rgba(0,0,0,0.08);
+}
+
+.fade{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity 0.7s ease,transform 0.7s ease;
+}
+.fade.visible{
+  opacity:1;
+  transform:none;
+}
+
+.wave-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:8px 0;
+}
+.wave-label{
+  width:100px;
+  font-size:13px;
+  color:#555;
+}
+.wave-track{
+  flex:1;
+  height:8px;
+  background:#eee;
+  border-radius:99px;
+  overflow:hidden;
+}
+.wave-fill{
+  height:100%;
+  width:0%;
+  border-radius:99px;
+  transition:width 0.6s ease;
+}
+#wf-alpha{background:linear-gradient(90deg,#4f7cff,#87a8ff);}
+#wf-beta{background:linear-gradient(90deg,#ff4f4f,#ff9a9a);}
+#wf-theta{background:linear-gradient(90deg,#7a4fff,#c1a3ff);}
+.wave-pct{
+  width:36px;
+  text-align:right;
+  font-size:13px;
+  color:#555;
+}
+#wave-desc{
+  font-size:14px;
+  color:#555;
+  margin-top:1rem;
+  min-height:2.6em;
+  transition:opacity 0.3s;
+  font-style:italic;
+}
+
+.btn-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:1.25rem;
+}
+button{
+  padding:8px 16px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  background:white;
+  cursor:pointer;
+  font-size:14px;
+  font-family:Inter,sans-serif;
+  transition:background 0.2s,border-color 0.2s;
+}
+button:hover{background:#f0f4ff;}
+button.active{
+  background:#E6F1FB;
+  border-color:#378ADD;
+  color:#0C447C;
+}
+
+.slider-wrap{margin-bottom:1rem;}
+.slider-wrap input[type=range]{width:100%;}
+.slider-label{
+  font-size:13px;
+  color:#555;
+  text-align:center;
+  margin-top:6px;
+  min-height:1.4em;
+  font-style:italic;
+}
+svg.brain-svg{display:block;margin:0.5rem auto;}
+
+.amy-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1rem;
+}
+#amy-label{
+  font-size:14px;
+  color:#555;
+  text-align:center;
+  font-style:italic;
+}
+
+.sources{
+  background:rgba(255,255,255,0.7);
+  border-radius:14px;
+  padding:1.25rem 1.5rem;
+  margin-top:3rem;
+  border:1px solid #e0e4ee;
+}
+.sources h3{
+  font-size:15px;
+  font-weight:600;
+  color:#185FA5;
+  margin-bottom:0.75rem;
+}
+.sources li{
+  font-size:13px;
+  color:#444;
+  margin-bottom:0.5rem;
+  line-height:1.7;
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1 class="fade">Yoga &amp; The Brain</h1>
+  <p class="subtitle fade">An explorable essay on how yoga shapes your mind</p>
+
+  <p class="fade">Yoga has been around for thousands of years, and has always been associated with wellbeing. Yoga is not only good for the body, but the brain! When doing yoga intentionally it could be considered a "moving meditation" which can significantly improve mental health and even the structure of your brain. Research has found that yoga can influence brainwaves, gray matter, and neural connectivity, which improves mental cognition and emotional regulation (Desai et al., 2015; Gothe et al., 2019; Migala, 2018). Desai et al. (2015) explains that yoga positively affects brainwave activity and brain structure, linked to improved cognition and mood. Even short-term practices of yoga could produce these benefits in brain health and activity; long-term practice shows more profound differences in the brain (Gothe et al., 2019).</p>
+
+  <h2 class="fade">Brainwave Activity</h2>
+  <p class="fade">Positive changes in brainwave activity is one of the most beneficial ways yoga can improve mental health.</p>
+
+  <div class="card fade">
+    <div class="btn-row">
+      <button id="btn-breathing" class="active" onclick="setWave('breathing',this)">Breathing</button>
+      <button id="btn-posture" onclick="setWave('posture',this)">Posture</button>
+      <button id="btn-meditation" onclick="setWave('meditation',this)">Meditation</button>
+    </div>
+    <div class="wave-row">
+      <span class="wave-label">Alpha waves</span>
+      <div class="wave-track"><div class="wave-fill" id="wf-alpha"></div></div>
+      <span class="wave-pct" id="wp-alpha"></span>
+    </div>
+    <div class="wave-row">
+      <span class="wave-label">Beta waves</span>
+      <div class="wave-track"><div class="wave-fill" id="wf-beta"></div></div>
+      <span class="wave-pct" id="wp-beta"></span>
+    </div>
+    <div class="wave-row">
+      <span class="wave-label">Theta waves</span>
+      <div class="wave-track"><div class="wave-fill" id="wf-theta"></div></div>
+      <span class="wave-pct" id="wp-theta"></span>
+    </div>
+    <p id="wave-desc"></p>
+  </div>
+
+  <p class="fade">Alpha waves increase relaxation, beta waves improve focus, and theta waves support memory processing.</p>
+  <p class="fade">Yoga has also been found to make structural changes in the brain. MRI studies show increases in gray matter in parts of the brain in control of memory, attention, and self-regulation.</p>
+
+  <h2 class="fade">Gray Matter Changes</h2>
+
+  <div class="card fade">
+    <div class="slider-wrap">
+      <input type="range" min="0" max="3" step="1" id="gm-slider">
+      <p class="slider-label" id="gm-label">Baseline — thin cortical gray matter ribbon</p>
+    </div>
+
+    <svg class="brain-svg" viewBox="0 0 560 460" width="420" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="brainclip">
+          <path d="M280,18 C245,16 208,24 178,42 C148,60 124,86 108,116 C92,146 84,180 84,212 C84,244 90,274 102,298 C114,322 130,340 146,354 C154,362 160,370 162,380 C164,390 160,402 164,412 C168,422 180,428 196,428 C212,428 224,420 232,410 C240,400 244,388 252,380 C260,372 270,368 280,368 C290,368 300,372 308,380 C316,388 320,400 328,410 C336,420 348,428 364,428 C380,428 392,422 396,412 C400,402 396,390 398,380 C400,370 406,362 414,354 C430,340 446,322 458,298 C470,274 476,244 476,212 C476,180 468,146 452,116 C436,86 412,60 382,42 C352,24 315,16 280,18Z"/>
+        </clipPath>
+      </defs>
+
+      <path fill="white" d="M280,18 C245,16 208,24 178,42 C148,60 124,86 108,116 C92,146 84,180 84,212 C84,244 90,274 102,298 C114,322 130,340 146,354 C154,362 160,370 162,380 C164,390 160,402 164,412 C168,422 180,428 196,428 C212,428 224,420 232,410 C240,400 244,388 252,380 C260,372 270,368 280,368 C290,368 300,372 308,380 C316,388 320,400 328,410 C336,420 348,428 364,428 C380,428 392,422 396,412 C400,402 396,390 398,380 C400,370 406,362 414,354 C430,340 446,322 458,298 C470,274 476,244 476,212 C476,180 468,146 452,116 C436,86 412,60 382,42 C352,24 315,16 280,18Z"/>
+
+      <g clip-path="url(#brainclip)">
+        <path fill="#e07818" d="M280,18 C245,16 208,24 178,42 C148,60 124,86 108,116 C92,146 84,180 84,212 C84,244 90,274 102,298 C114,322 130,340 146,354 C154,362 160,370 162,380 C164,390 160,402 164,412 C168,422 180,428 196,428 C212,428 224,420 232,410 C240,400 244,388 252,380 C260,372 270,368 280,368 C290,368 300,372 308,380 C316,388 320,400 328,410 C336,420 348,428 364,428 C380,428 392,422 396,412 C400,402 396,390 398,380 C400,370 406,362 414,354 C430,340 446,322 458,298 C470,274 476,244 476,212 C476,180 468,146 452,116 C436,86 412,60 382,42 C352,24 315,16 280,18Z"/>
+        <ellipse id="wm-hole" cx="280" cy="215" rx="152" ry="142" fill="white" style="transition:rx 0.8s ease,ry 0.8s ease;"/>
+      </g>
+
+      <g id="inner-structs" opacity="0" style="transition:opacity 0.8s ease;">
+        <ellipse cx="244" cy="248" rx="32" ry="25" fill="#e07818"/>
+        <ellipse cx="316" cy="248" rx="32" ry="25" fill="#e07818"/>
+        <ellipse cx="248" cy="285" rx="19" ry="14" fill="#e07818"/>
+        <ellipse cx="312" cy="285" rx="19" ry="14" fill="#e07818"/>
+        <ellipse cx="280" cy="268" rx="13" ry="11" fill="#e07818"/>
+        <ellipse cx="280" cy="300" rx="9"  ry="7"  fill="#e07818"/>
+        <ellipse cx="244" cy="248" rx="32" ry="25" fill="none" stroke="#111" stroke-width="1.6"/>
+        <ellipse cx="316" cy="248" rx="32" ry="25" fill="none" stroke="#111" stroke-width="1.6"/>
+        <ellipse cx="248" cy="285" rx="19" ry="14" fill="none" stroke="#111" stroke-width="1.4"/>
+        <ellipse cx="312" cy="285" rx="19" ry="14" fill="none" stroke="#111" stroke-width="1.4"/>
+        <ellipse cx="280" cy="268" rx="13" ry="11" fill="none" stroke="#111" stroke-width="1.4"/>
+        <ellipse cx="280" cy="300" rx="9"  ry="7"  fill="none" stroke="#111" stroke-width="1.4"/>
+      </g>
+
+      <path fill="white" d="M256,188 Q266,173 278,178 Q284,190 277,205 Q264,210 255,203 Q250,196 256,188Z"/>
+      <path fill="white" d="M304,188 Q294,173 282,178 Q276,190 283,205 Q296,210 305,203 Q310,196 304,188Z"/>
+      <ellipse cx="280" cy="222" rx="11" ry="17" fill="white"/>
+      <path fill="white" d="M222,162 Q280,144 338,162 Q344,170 338,180 Q280,162 222,180 Q216,170 222,162Z"/>
+
+      <path fill="none" stroke="#111" stroke-width="1.8" d="M256,188 Q266,173 278,178 Q284,190 277,205 Q264,210 255,203 Q250,196 256,188Z"/>
+      <path fill="none" stroke="#111" stroke-width="1.8" d="M304,188 Q294,173 282,178 Q276,190 283,205 Q296,210 305,203 Q310,196 304,188Z"/>
+      <ellipse cx="280" cy="222" rx="11" ry="17" fill="none" stroke="#111" stroke-width="1.8"/>
+      <path fill="none" stroke="#111" stroke-width="2" d="M222,162 Q280,144 338,162 Q344,170 338,180 Q280,162 222,180 Q216,170 222,162Z"/>
+
+      <path fill="none" stroke="#111" stroke-width="3.5" stroke-linejoin="round" d="M280,18 C245,16 208,24 178,42 C148,60 124,86 108,116 C92,146 84,180 84,212 C84,244 90,274 102,298 C114,322 130,340 146,354 C154,362 160,370 162,380 C164,390 160,402 164,412 C168,422 180,428 196,428 C212,428 224,420 232,410 C240,400 244,388 252,380 C260,372 270,368 280,368 C290,368 300,372 308,380 C316,388 320,400 328,410 C336,420 348,428 364,428 C380,428 392,422 396,412 C400,402 396,390 398,380 C400,370 406,362 414,354 C430,340 446,322 458,298 C470,274 476,244 476,212 C476,180 468,146 452,116 C436,86 412,60 382,42 C352,24 315,16 280,18Z"/>
+
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M124,92 Q106,78 96,90 Q90,108 104,120 Q116,128 126,118"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M100,126 Q82,116 76,130 Q72,150 88,158 Q102,164 110,150"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M88,165 Q68,158 64,174 Q62,196 80,202 Q96,206 104,190"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M86,210 Q64,206 62,224 Q62,246 80,250 Q98,252 106,236"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M88,254 Q68,252 66,272 Q66,294 86,296 Q104,296 110,278"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M102,300 Q82,300 82,320 Q84,340 104,342 Q120,340 124,322"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M118,346 Q100,348 102,368 Q106,384 124,384 Q138,380 140,362"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M178,38 Q162,22 150,32 Q142,48 156,58 Q168,64 178,52"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M210,24 Q200,6 184,10 Q174,22 182,36 Q192,44 204,36"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M244,16 Q238,-2 222,2 Q212,14 220,28 Q230,36 242,28"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M150,362 Q132,360 130,378 Q130,396 146,402 Q160,404 166,388"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M170,398 Q154,404 156,422 Q160,436 176,438 Q190,436 194,422 Q196,408 184,400"/>
+
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M436,92 Q454,78 464,90 Q470,108 456,120 Q444,128 434,118"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M460,126 Q478,116 484,130 Q488,150 472,158 Q458,164 450,150"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M472,165 Q492,158 496,174 Q498,196 480,202 Q464,206 456,190"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M474,210 Q496,206 498,224 Q498,246 480,250 Q462,252 454,236"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M472,254 Q492,252 494,272 Q494,294 474,296 Q456,296 450,278"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M458,300 Q478,300 478,320 Q476,340 456,342 Q440,340 436,322"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M442,346 Q460,348 458,368 Q454,384 436,384 Q422,380 420,362"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M382,38 Q398,22 410,32 Q418,48 404,58 Q392,64 382,52"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M350,24 Q360,6 376,10 Q386,22 378,36 Q368,44 356,36"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M316,16 Q322,-2 338,2 Q348,14 340,28 Q330,36 318,28"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M410,362 Q428,360 430,378 Q430,396 414,402 Q400,404 394,388"/>
+      <path fill="none" stroke="#111" stroke-width="2.8" d="M390,398 Q406,404 404,422 Q400,436 384,438 Q370,436 366,422 Q364,408 376,400"/>
+
+      <line x1="280" y1="18" x2="280" y2="140" stroke="#111" stroke-width="3"/>
+      <path fill="none" stroke="#111" stroke-width="1.6" opacity="0.5" d="M172,62 Q206,46 244,54"/>
+      <path fill="none" stroke="#111" stroke-width="1.6" opacity="0.5" d="M388,62 Q354,46 316,54"/>
+      <path fill="none" stroke="#111" stroke-width="1.6" opacity="0.5" d="M108,138 Q140,124 176,132"/>
+      <path fill="none" stroke="#111" stroke-width="1.6" opacity="0.5" d="M452,138 Q420,124 384,132"/>
+    </svg>
+  </div>
+
+  <p class="fade">People who practice yoga have also shown reduced activity in the amygdala, which is a brain region associated with stress and negative emotional response.</p>
+
+  <h2 class="fade">Amygdala Activity</h2>
+
+  <div class="card fade">
+    <div class="amy-wrap">
+      <div id="amy-ball" style="width:72px;height:72px;background:#E24B4A;border-radius:50%;transition:width 0.6s ease,height 0.6s ease,background 0.6s ease;"></div>
+      <div class="btn-row" style="justify-content:center;">
+        <button onclick="setAmy(0,this)" class="active" id="abtn0">No yoga</button>
+        <button onclick="setAmy(1,this)" id="abtn1">6 weeks</button>
+        <button onclick="setAmy(2,this)" id="abtn2">6 months</button>
+        <button onclick="setAmy(3,this)" id="abtn3">6 years</button>
+      </div>
+      <p id="amy-label"></p>
+    </div>
+  </div>
+
+  <p class="fade">According to Migala (2018), regularly practicing yoga can improve executive function especially in adults. She also claims that the meditation piece of yoga can increase brain volume in areas related to awareness, attention, and self-reflection which can shrink with age. Another benefit is greater body awareness helping to keep the body feeling young, this happens partly due to certain movements in yoga as well as the meditation piece of yoga that can enlarge the right insula (body awareness region). Migala (2018) recommends doing yoga at least two times per week to notice the benefits of practicing yoga.</p>
+
+  <p class="fade">Overall yoga has many benefits for mental health including enhanced cognition, memory, attention, emotional regulation, reflection, and focus. Yoga increases gray matter, enhances brainwave activity, and reduces amygdala activation. It also strengthens the prefrontal cortex, hippocampus, and insula, improving decision-making, memory, and body awareness.</p>
+
+  <div class="sources fade">
+    <h3>References</h3>
+    <ul style="padding-left:1.2rem;">
+      <li>Desai, R., Tailor, A., &amp; Bhatt, T. (2015). Effects of yoga on brain waves and structural activation: A review. <em>Complementary Therapies in Clinical Practice, 21</em>(2), 112–118.</li>
+      <li>Gothe, N. P., Khan, I., Hayes, J., Erlenbach, E., &amp; Damoiseaux, J. S. (2019). Yoga effects on brain health: A systematic review of the current literature. <em>Brain Plasticity, 5</em>(1), 105–122.</li>
+      <li>Migala, J. (2018). What yoga really does to your brain. <em>CNN Health.</em> Retrieved from https://www.cnn.com/2018/01/08/health/yoga-brain-benefits/index.html</li>
+    </ul>
+  </div>
+
+</div>
+<script>
+
+const waveData={
+  breathing:{a:85,b:45,t:65,desc:"Controlled breathing (pranayama) strongly boosts alpha and theta waves, promoting calm focus and relaxed awareness."},
+  posture:  {a:60,b:80,t:50,desc:"Holding poses increases beta wave activity, sharpening concentration and active mental engagement."},
+  meditation:{a:90,b:40,t:85,desc:"Meditative states produce the highest alpha and theta activity, supporting deep relaxation and memory consolidation."}
+};
+
+function setWave(mode,el){
+  document.querySelectorAll('.btn-row button[id^="btn"]').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  const d=waveData[mode];
+  document.getElementById('wf-alpha').style.width=d.a+'%';
+  document.getElementById('wf-beta').style.width=d.b+'%';
+  document.getElementById('wf-theta').style.width=d.t+'%';
+  document.getElementById('wp-alpha').innerText=d.a+'%';
+  document.getElementById('wp-beta').innerText=d.b+'%';
+  document.getElementById('wp-theta').innerText=d.t+'%';
+  const desc=document.getElementById('wave-desc');
+  desc.style.opacity=0;
+  setTimeout(()=>{desc.innerText=d.desc;desc.style.opacity=1;},200);
+}
+setTimeout(()=>setWave('breathing',document.getElementById('btn-breathing')),300);
+
+const gmStages=[
+  {rx:152,ry:142,inner:0,  label:"Baseline — thin cortical gray matter ribbon"},
+  {rx:136,ry:126,inner:0.2,label:"6 weeks — cortical ribbon beginning to thicken"},
+  {rx:114,ry:104,inner:0.6,label:"6 months — measurable gray matter growth"},
+  {rx:86, ry:78, inner:1.0,label:"6 years — substantial gray matter expansion"}
+];
+const hole=document.getElementById('wm-hole');
+const innerStructs=document.getElementById('inner-structs');
+const gmLabel=document.getElementById('gm-label');
+
+document.getElementById('gm-slider').addEventListener('input',function(){
+  const s=gmStages[+this.value];
+  hole.setAttribute('rx',s.rx);
+  hole.setAttribute('ry',s.ry);
+  innerStructs.style.opacity=s.inner;
+  gmLabel.innerText=s.label;
+});
+
+const amySizes=[72,50,32,18];
+const amyColors=['#E24B4A','#D85A30','#BA7517','#3B6D11'];
+const amyLabels=[
+  'High amygdala activity — elevated stress response',
+  '6 weeks of yoga — stress response beginning to reduce',
+  '6 months of yoga — calmer emotional regulation',
+  '6 years of yoga — low chronic stress activity'
+];
+
+function setAmy(s,el){
+  [0,1,2,3].forEach(i=>document.getElementById('abtn'+i).classList.remove('active'));
+  el.classList.add('active');
+  const ball=document.getElementById('amy-ball');
+  ball.style.width=amySizes[s]+'px';
+  ball.style.height=amySizes[s]+'px';
+  ball.style.background=amyColors[s];
+  document.getElementById('amy-label').innerText=amyLabels[s];
+}
+setTimeout(()=>setAmy(0,document.getElementById('abtn0')),300);
+
+const fades=document.querySelectorAll('.fade');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}
+  });
+},{threshold:0.1});
+fades.forEach(el=>observer.observe(el));
+
+</script>
+</body>
+</html>
